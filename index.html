@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medhat Ullah | Authored Works</title>
+    <!-- Import Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Pacifico&family=Cinzel:wght@400;700&display=swap">
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-font: 'Cinzel', serif;
+            --secondary-font: 'IBM Plex Mono', monospace;
+            --name-font: 'Pacifico', cursive;
+            --text-color: #1a1a1a;
+            --secondary-text-color: #4b5563;
+            --background-color: #ffffff;
+            --accent-color: #000000;
+            --hover-color: #ffffff;
+            --hover-bg-color: #000000;
+            --border-color: #e5e7eb;
+            --card-bg-color: #f3f4f6;
+            --card-hover-bg-color: #e5e7eb;
+            --price-color: #B12704; /* Amazon-like price color */
+        }
+
+        body.dark-theme {
+            --text-color: #e5e7eb;
+            --secondary-text-color: #9ca3af;
+            --background-color: #1a1a1a;
+            --accent-color: #f3f4f6;
+            --hover-color: #000000;
+            --hover-bg-color: #ffffff;
+            --border-color: #4b5563;
+            --card-bg-color: #2d3748;
+            --card-hover-bg-color: #4a5568;
+            --price-color: #ff9900;
+        }
+
+        /* --- BASE STYLES --- */
+        body {
+            font-family: var(--secondary-font);
+            color: var(--text-color);
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            cursor: none; 
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--primary-font);
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        /* Make the book-card link black in dark mode */
+        body.dark-theme .book-card h3 {
+            color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(107, 114, 128, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, transform 0.1s ease;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+        .cursor.active {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        body.dark-theme .cursor.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        @media (pointer: coarse) {
+            .cursor { display: none; }
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background-color: var(--background-color);
+            z-index: 100;
+            transition: background-color 0.3s ease, border-bottom 0.3s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--accent-color);
+        }
+        .logo-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .logo-image:hover { transform: scale(1.1); }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: var(--primary-font);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .nav-links a, .nav-links .nav-link-item {
+            padding: 0.5rem 0.75rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-links .active-link, .nav-links a:hover, .theme-toggle:hover {
+            background-color: var(--hover-bg-color);
+            color: var(--hover-color);
+        }
+
+        .theme-toggle {
+            padding: 0.5rem;
+            cursor: pointer;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- SECTIONS --- */
+        .section-header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .section-header p {
+            color: var(--secondary-text-color);
+        }
+        .stat-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--card-bg-color);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        /* --- BOOK GRID (Updated to use <a> as the card element) --- */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+            padding-bottom: 4rem;
+        }
+
+        .book-card {
+            background-color: var(--card-bg-color);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            /* Reset link styles */
+            text-decoration: none; 
+            color: inherit;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-image-container {
+            width: 100%;
+            aspect-ratio: 2/3;
+            /* Background color ensures a fallback if the image fails */
+            background-color: var(--accent-color); 
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+        }
+        .book-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .book-card:hover .book-image {
+            transform: scale(1.05);
+        }
+
+        .book-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .book-info h3 {
+            font-size: 1rem;
+            margin: 0 0 0.25rem 0;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+        .book-author {
+            font-size: 0.85rem;
+            color: var(--secondary-text-color);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        /* --- AMAZON STYLE PRICE --- */
+        .price-container {
+            display: flex;
+            align-items: flex-start;
+            color: var(--price-color);
+            font-family: Arial, sans-serif;
+            font-weight: 500;
+            margin-top: 0.75rem; /* Separator from author */
+        }
+        .currency-symbol { font-size: 0.75rem; margin-top: 0.2rem; margin-right: 1px; }
+        .price-whole { font-size: 1.4rem; line-height: 1; }
+        .price-fraction { font-size: 0.75rem; margin-top: 0.2rem; margin-left: 1px; }
+        
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            background-color: var(--card-bg-color);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 1rem;
+            margin: 2rem 0 4rem;
+            border: 1px solid var(--border-color);
+        }
+        .contact-section h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .email-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--background-color);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .email-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .email-link { font-size: 1.1rem; font-weight: 500; color: var(--accent-color); }
+        .copy-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--secondary-text-color);
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+        .copy-btn:hover { color: var(--accent-color); background-color: var(--card-bg-color); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 1rem; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <a href="index.html" class="logo-container interactive-element">
+                <!-- Fallback provided for the image -->
+                <img src="Cat bf.jfif" onerror="this.src='https://placehold.co/40x40/0D8ABC/fff?text=MU'" alt="Medhat" class="logo-image">
+                <span class="logo-text">Medhat</span>
+            </a>
+            <nav class="nav-links">
+                <div id="theme-toggle" class="theme-toggle interactive-element">
+                    <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg id="moon-icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </div>
+            </nav>
+        </header>
+
+        <!-- SECTION: AUTHORED BOOKS -->
+        <section id="authored">
+            <div class="section-header">
+                <!-- RESTORED to 12 PUBLICATIONS -->
+                <span class="stat-badge" id="book-count-badge">12 Publications 👇</span> 
+                <h2>Books by Medhat Ullah</h2>
+                <p>Some books covering <b>Machine Learning, Physics, and Engineering.</b></p>
+            </div>
+            <div id="authored-container" class="books-grid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Contact/Email Section -->
+        <section class="contact-section interactive-element">
+            <h2>Get in Touch</h2>
+            <p>For collaborations or book discussions.</p>
+            
+            <div class="email-box">
+                <a href="mailto:medhatullah5@gmail.com" class="email-link">medhatullah5@gmail.com</a>
+                <button class="copy-btn" onclick="copyEmail()" title="Copy to clipboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            <p style="text-align: center; color: var(--secondary-text-color); padding-bottom: 2rem;">&copy; 2025 Medhat Ullah</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Placeholder URL for generic cover images
+        const PLACEHOLDER_COVER = (text) => `https://placehold.co/400x600/1f2937/f9fafb?text=${encodeURIComponent(text)}`;
+        const IMAGE_PLACEHOLDER_URL = PLACEHOLDER_COVER('Book+Cover');
+
+        // --- DATA SET: AUTHORED BOOKS (Original 12 books) ---
+        const authoredBooks = [
+            // ML/Data Science 
+            { title: "scikit-learn", fullTitle: "Getting Started with scikit-learn: Learn to Train Machine Learning Models", color: "1e3a8a", imageUrl: "scikitlearn.jpg" }, 
+            { title: "PyTorch Guide", fullTitle: "Getting Started with PyTorch : A Hands-On Guide", color: "b91c1c", imageUrl: "pytorc.jpg" }, 
+            { title: "Deep RL", fullTitle: "Deep Reinforcement Learning for Financial Engineering", color: "4d7c0f", imageUrl: "drl.jpg" }, 
+
+            // Engineering/Physics 
+            { title: "Rocket Engineering", fullTitle: "Getting Starting with Keras: Learning To Train ML Models", color: "7c3aed", imageUrl: "keras.png"}, 
+            { title: "Comp. Fluid Dyn.", fullTitle: "Computational Fluid Dynamics in C++", color: "c2410c", imageUrl:"cfd.jpg" }, 
+            { title: "Comp. Physics", fullTitle: "Computational Physics: Problem solving in C++", color: "0369a1", imageUrl: "cphysics.jpg"}, 
+            
+            // Finance/Math 
+            { title: "Comp. Finance", fullTitle: "Computational Finance in C: From Black-Scholes to Advanced Models", color: "4338ca", imageUrl:"fin.jpg" }, 
+            { title: "Comp. Quantum", fullTitle: "Computational Quantum Mechanics in C++", color: "be123c", imageUrl: "cw.jpg" }, 
+            { title: "Lin. Algebra", fullTitle: "Linear Algebra For Quantum Mechanics", color: "15803d", imageUrl: "la.jpg"}, 
+
+            // NEW ADDITIONS 
+            { title: "Transformer Arch.", fullTitle: "Transformer Architecture in PyTorch", color: "6d28d9", imageUrl: "png.png" }, 
+            { title: "Q. Game Theory", fullTitle: "Quantum Game Theory: Mathematical Foundations and Financial Applications", color: "0f766e", imageUrl: "quantum.jpg" }, 
+            { title: "Diabetic Class.", fullTitle: "Diabetic Classification Using Deep Belief Networks: Methods and Applications", color: "84cc16", imageUrl: "sda.jpg" }
+        ];
+        
+        const priceWhole = "9";
+        const priceFraction = "99";
+
+
+        // --- RENDER FUNCTION ---
+        const renderAuthored = () => {
+            const container = document.getElementById('authored-container');
+            container.innerHTML = '';
+            
+            // Update the badge count based on array length
+            document.getElementById('book-count-badge').textContent = `${authoredBooks.length} Publications 👇`;
+
+            authoredBooks.forEach(book => {
+                const coverUrl = book.imageUrl;
+
+                // Create the card as an anchor tag (<a>) to make it clickable
+                const card = document.createElement('a');
+                card.className = 'book-card interactive-element';
+                card.href = "https://amazon.com/author/medhatbooks.com"; // Placeholder Amazon link
+                card.title = `View ${book.fullTitle} on Amazon`;
+
+                card.innerHTML = `
+                    <div class="book-image-container">
+                        <!-- onerror fallback uses a generic placeholder image URL -->
+                        <img src="${coverUrl}" alt="${book.fullTitle} Cover" class="book-image" onerror="this.onerror=null;this.src='${IMAGE_PLACEHOLDER_URL}'">
+                    </div>
+                    <div class="book-info">
+                        <h3>${book.fullTitle}</h3>
+                        <span class="book-author">by Medhat Ullah</span>
+                        <div class="price-container">
+                            <span class="currency-symbol">$</span>
+                            <span class="price-whole">${priceWhole}</span>
+                            <span class="price-fraction">${priceFraction}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        };
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAuthored(); 
+
+            // Cursor & Theme Logic
+            const cursor = document.querySelector('.cursor');
+            const themeToggle = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            const body = document.body;
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-theme');
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            }
+
+            document.addEventListener('mousemove', e => {
+                // Ensure cursor exists before manipulating its style
+                if (cursor) {
+                    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                }
+            });
+
+            document.body.addEventListener('mouseover', (e) => {
+                if (e.target.closest('.interactive-element')) {
+                    if (cursor) cursor.classList.add('active');
+                }
+            });
+            document.body.addEventListener('mouseout', (e) => {
+                if (e.target.closest('.interactive-element')) {
+                    if (cursor) cursor.classList.remove('active');
+                }
+            });
+
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-theme');
+                if (body.classList.contains('dark-theme')) {
+                    localStorage.setItem('theme', 'dark');
+                    sunIcon.style.display = 'none';
+                    moonIcon.style.display = 'block';
+                } else {
+                    localStorage.setItem('theme', 'light');
+                    sunIcon.style.display = 'block';
+                    moonIcon.style.display = 'none';
+                }
+            });
+        });
+
+        // Function to copy email address
+        function copyEmail() {
+            const email = "medhatullah5@gmail.com";
+            
+            // Use the older, more compatible execCommand method for clipboard access
+            const input = document.createElement('textarea');
+            input.value = email;
+            input.style.position = 'fixed'; // Keep it off-screen
+            input.style.opacity = 0;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+
+            // Provide visual feedback instead of an alert
+            const emailLink = document.querySelector('.email-link');
+            const originalText = emailLink.textContent;
+            emailLink.textContent = "Email Copied!";
+            setTimeout(() => {
+                emailLink.textContent = originalText;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
